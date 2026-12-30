@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Jalankan D2F Trans (PHP)",
+      "cwd": "${workspaceFolder}",
+      "command": "cmd /c server.bat",
+      "serverReadyAction": {
+        "pattern": "Development Server \\((http://localhost:8000)\\)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

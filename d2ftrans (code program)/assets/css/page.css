@@ -1,0 +1,10 @@
+.wrap{padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px #101d3414}
+.card select,.card input{width:100%;padding:11px;border:1px solid #dfe3e8;border-radius:10px;margin:6px 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;background:#101d34;color:#fff!important;margin:6px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border-bottom:1px dashed #dfe3e8}td+td{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.badge{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#dcfce7}.jalan{background:#dbeafe}.pesan{background:#ffedd5}.off{background:#e5e7eb}
+.load{text-align:center}.spin{width:74px;height:74px;margin:20px auto;border-radius:50%;border:8px solid #eee;border-top-color:#ed6a2c;animation:spin .8s linear infinite}
+.spin.ok{animation:popin .5s;border-color:#16a34a;display:grid;place-items:center;font-size:34px}
+@keyframes spin{to{rotate:360deg}}
+@media print{.btn{display:none}body{background:#fff}.card{box-shadow:none}}

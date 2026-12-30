@@ -1,0 +1,47 @@
+/* Susunan ala aplikasi seluler: satu kolom di tengah */
+body{background:linear-gradient(160deg,#101d34,#263f6e)fixed}
+.app-shell{max-width:480px;margin:auto;background:#f8f8f6;min-height:100vh;padding-bottom:96px;overflow:clip}
+.app-shell .site-header{position:sticky;top:0;z-index:20;padding:12px 16px;height:auto;background:#fff;box-shadow:0 2px 14px #101d3414}
+.app-shell .site-header .brand{color:#101d34}
+.app-shell #mainNav,.app-shell .menu-button,.app-shell .hero{display:none}
+.app-shell .header-actions{gap:8px;margin-left:auto}.app-shell .header-actions *{color:#101d34}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 16px}
+.services button,.bottom-nav button{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:600}
+.services i{font-style:normal;font-size:28px;width:64px;height:64px;display:grid;place-items:center;border-radius:22px;background:#fff;box-shadow:0 8px 20px #101d3417}
+.services button:hover i{transform:translateY(-5px) rotate(-6deg)}.services i{transition:.3s cubic-bezier(.3,1.8,.5,1)}
+.app-shell .search-panel{display:grid;grid-template-columns:1fr;margin:0 16px;width:auto;position:static;transform:none;padding:14px;gap:10px}
+.app-shell .search-field{border:0;border-bottom:1px solid var(--line);padding:8px 0}
+.app-shell .search-button{width:100%;justify-content:center;min-height:48px}
+.strip{padding:24px 0 0 16px}.strip h2{font-size:18px;margin-bottom:12px}
+.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px 0}
+.promo{flex:0 0 78%;scroll-snap-align:start;text-align:left;padding:22px;min-height:130px;border-radius:20px;color:#fff!important;background:linear-gradient(125deg,#ed6a2c,#b83b5e)!important;display:grid;align-content:end}
+.promo:nth-child(2){background:linear-gradient(125deg,#192a47,#3565a8)!important}.promo:nth-child(3){background:linear-gradient(125deg,#0f766e,#1b9c85)!important}
+.promo b{font-size:22px}
+.why{flex:0 0 150px;scroll-snap-align:start;background:#fff;border-radius:18px;padding:18px;display:grid;gap:10px}.why i{font-size:34px;font-style:normal}
+.app-shell .section-pad{padding:28px 16px}
+.app-shell .section-heading{display:block;text-align:left}.app-shell .section-heading h2{font-size:22px}.app-shell .eyebrow{display:none}
+.app-shell .filter-bar{display:grid;gap:10px}
+.app-shell .vehicle-grid,.app-shell .steps-grid{grid-template-columns:1fr}
+.app-shell footer{display:grid;grid-template-columns:1fr;padding:28px 16px}
+.bottom-nav{position:fixed;bottom:0;left:50%;translate:-50%;width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#fff;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #101d3421;border-radius:22px 22px 0 0}
+.bottom-nav i{font-style:normal;font-size:20px}
+.bottom-nav .fab i{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:#ed6a2c;display:grid;place-items:center;animation:pulse 2.4s infinite}
+.pop{position:fixed;inset:0;z-index:100;background:#101d3499;display:grid;place-items:center;padding:24px}.pop[hidden]{display:none}
+.pop>div{background:#fff;border-radius:24px;padding:28px;max-width:340px;text-align:center;animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+.pop button{margin-top:18px;background:#ed6a2c;color:#fff;padding:12px 28px;border-radius:99px}
+.modal-card{animation:popin .4s cubic-bezier(.3,1.5,.5,1)}
+.demo-fail{display:flex;gap:8px;font-size:13px;margin:10px 0}
+.reveal{opacity:0;translate:0 26px}.reveal.in{opacity:1;translate:0;transition:opacity .6s,translate .6s}
+button{position:relative}button:active{scale:.95}
+.ripple{position:absolute;border-radius:50%;background:#ed6a2c55;width:20px;height:20px;pointer-events:none;translate:-50% -50%;animation:rip .6s forwards}
+@keyframes rip{to{scale:6;opacity:0}}@keyframes popin{from{opacity:0;scale:.7}}@keyframes pulse{50%{box-shadow:0 0 0 10px #ed6a2c22}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
+
+@media(min-width:900px){
+.app-shell{max-width:1180px}
+.services{grid-template-columns:repeat(6,1fr)}
+.app-shell .search-panel{grid-template-columns:repeat(4,1fr);align-items:center}
+.promo{flex-basis:32%}.why{flex:1}
+.app-shell .vehicle-grid,.app-shell .steps-grid,.app-shell #list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.bottom-nav{width:520px;bottom:12px;border-radius:24px}
+}

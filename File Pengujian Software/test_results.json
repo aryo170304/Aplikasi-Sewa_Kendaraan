@@ -1,0 +1,101 @@
+{
+    "summary": "12\/12",
+    "results": [
+        {
+            "id": "TC-01",
+            "modul": "System Health",
+            "skenario": "Cek koneksi API & Database (GET ?route=health)",
+            "expected": "HTTP 200, status = ok",
+            "actual": "HTTP 200 (D2FTRANS API aktif.)",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-02",
+            "modul": "Katalog Kendaraan",
+            "skenario": "Filter kategori Mobil dan pencarian kata kunci \"Avanza\"",
+            "expected": "HTTP 200, ditemukan Toyota Avanza",
+            "actual": "HTTP 200, jumlah=1, item1=Toyota Avanza",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-03",
+            "modul": "Autentikasi (Register)",
+            "skenario": "Validasi password < 6 karakter ditolak (422) & registrasi valid berhasil (201)",
+            "expected": "Invalid=422, Valid=201",
+            "actual": "Invalid=422, Valid=201",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-04",
+            "modul": "Autentikasi (Login)",
+            "skenario": "Login password salah (401) & login valid menghasilkan Bearer token (200)",
+            "expected": "Salah=401, Valid=200 + token",
+            "actual": "Salah=401, Valid=200, token=OK",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-05",
+            "modul": "Reservasi & Promo",
+            "skenario": "Buat reservasi Toyota Avanza 1 hari + kode promo D2FPERTAMA (diskon 15%)",
+            "expected": "HTTP 201, total=361250",
+            "actual": "HTTP 201, id=D2F-670FAC, total=361250",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-06",
+            "modul": "Validasi Jadwal",
+            "skenario": "Pemesanan unit & tanggal yang sama ditolak karena bentrok jadwal",
+            "expected": "HTTP 409 Conflict",
+            "actual": "HTTP 409 (Kendaraan sudah dipesan pada rentang tanggal tersebut. Silakan pilih tanggal atau armada lain.)",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-07",
+            "modul": "Autentikasi Admin",
+            "skenario": "Login akun admin (admin@d2ftrans.test)",
+            "expected": "HTTP 200, role=admin",
+            "actual": "HTTP 200, role=admin",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-08",
+            "modul": "Persetujuan Admin",
+            "skenario": "Admin menyetujui reservasi D2F-670FAC menjadi pending_payment",
+            "expected": "HTTP 200 OK",
+            "actual": "HTTP 200 (Status reservasi berhasil diperbarui.)",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-09",
+            "modul": "Pembayaran (Gagal)",
+            "skenario": "Simulasi pembayaran gagal mengembalikan HTTP 402",
+            "expected": "HTTP 402 Payment Required",
+            "actual": "HTTP 402 (Pembayaran gagal. Silakan coba lagi.)",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-10",
+            "modul": "Pembayaran (Sukses)",
+            "skenario": "Pembayaran QRIS berhasil dan menerbitkan nomor struk INV-...",
+            "expected": "HTTP 201 + receipt_code INV-...",
+            "actual": "HTTP 201, receipt=INV-D43930EF",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-11",
+            "modul": "Cetak Bukti \/ Struk",
+            "skenario": "Ambil detail struk pembayaran resmi",
+            "expected": "HTTP 200, status=confirmed",
+            "actual": "HTTP 200, status=confirmed",
+            "status": "PASS"
+        },
+        {
+            "id": "TC-12",
+            "modul": "Admin CRUD Armada",
+            "skenario": "Tambah (201), Ubah (200), dan Hapus (200) kendaraan baru",
+            "expected": "Add=201, Edit=200, Del=200",
+            "actual": "Add=201, Edit=200, Del=200",
+            "status": "PASS"
+        }
+    ]
+}

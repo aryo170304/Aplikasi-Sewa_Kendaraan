@@ -1,0 +1,13 @@
+ID Uji,Modul,Skenario Pengujian,Input / Aksi,Hasil yang Diharapkan,Hasil Aktual,Status
+TC-01,System Health,Cek koneksi API & Database,GET api/index.php?route=health,"HTTP 200, status=ok",HTTP 200 (D2FTRANS API aktif.),PASS
+TC-02,Katalog Kendaraan,Filter kategori Mobil dan pencarian kata kunci Avanza,"GET ?route=vehicles&type=Mobil&q=Avanza","HTTP 200, ditemukan Toyota Avanza","HTTP 200, jumlah=1, item1=Toyota Avanza",PASS
+TC-03,Autentikasi (Register),Validasi password < 6 karakter & registrasi user baru,POST ?route=register (invalid 123 & valid rahasia123),"Invalid=422, Valid=201","Invalid=422, Valid=201",PASS
+TC-04,Autentikasi (Login),Login password salah vs login valid,"POST ?route=login","Salah=401, Valid=200 + Bearer token","Salah=401, Valid=200, token=OK",PASS
+TC-05,Reservasi & Promo,Buat reservasi Toyota Avanza 1 hari + kode promo D2FPERTAMA,"POST ?route=reservations (promo D2FPERTAMA)","HTTP 201, diskon 15%, total=361250","HTTP 201, total=361250",PASS
+TC-06,Validasi Jadwal,Pemesanan unit & tanggal yang sama (bentrok jadwal),"POST ?route=reservations (tanggal bentrok)",HTTP 409 Conflict,HTTP 409 (Kendaraan sudah dipesan pada rentang tanggal tersebut),PASS
+TC-07,Autentikasi Admin,Login akun admin,"POST ?route=login (admin@d2ftrans.test)","HTTP 200, role=admin","HTTP 200, role=admin",PASS
+TC-08,Persetujuan Admin,Admin menyetujui reservasi waiting_approval -> pending_payment,"PUT ?route=reservations/{id}/status",HTTP 200 OK,HTTP 200 (Status reservasi berhasil diperbarui.),PASS
+TC-09,Pembayaran (Gagal),Simulasi pembayaran gagal,POST ?route=payments (simulate_fail=true),HTTP 402 Payment Required,HTTP 402 (Pembayaran gagal. Silakan coba lagi.),PASS
+TC-10,Pembayaran (Sukses),Pembayaran QRIS berhasil & terbit nomor struk,"POST ?route=payments (method=QRIS)","HTTP 201 + receipt_code INV-...",HTTP 201 + receipt INV-...,PASS
+TC-11,Cetak Bukti / Struk,Ambil detail struk pembayaran resmi,"GET ?route=payments/{id}/receipt","HTTP 200, status=confirmed","HTTP 200, status=confirmed",PASS
+TC-12,Admin CRUD Armada,Tambah edit dan hapus kendaraan baru,"POST/PUT/DELETE ?route=vehicles","Add=201, Edit=200, Del=200","Add=201, Edit=200, Del=200",PASS

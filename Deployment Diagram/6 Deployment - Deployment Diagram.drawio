@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" modified="2026-12-30T12:25:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="deployment-d2ftrans" name="Deployment Diagram - D2FTRANS">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Client Node -->
+        <mxCell id="node-client" value="&amp;lt;&amp;lt;device&amp;gt;&amp;gt;&#xa;Client Workstation / Mobile" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="230" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-browser" value="&amp;lt;&amp;lt;executionEnvironment&amp;gt;&amp;gt;&#xa;Web Browser (Chrome/Edge)&#xa;- HTML5 / CSS3 / JS (app.js, live.js)&#xa;- SessionStorage (d2f-token)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="245" width="190" height="120" as="geometry" />
+        </mxCell>
+        <!-- Web & App Server Node -->
+        <mxCell id="node-webserver" value="&amp;lt;&amp;lt;executionEnvironment&amp;gt;&amp;gt;&#xa;Web &amp;amp; Application Server (XAMPP / PHP 8.2)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="370" y="80" width="380" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-httpd" value="&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&#xa;Apache HTTP / PHP Built-in Server&#xa;(localhost:8000 / :80)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="135" width="320" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-pages" value="&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&#xa;SSR PHP Pages&#xa;index.php, dashboard-customer.php,&#xa;dashboard-admin.php, jadwal.php,&#xa;bayar.php, struk.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="220" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-api" value="&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&#xa;REST API &amp;amp; Core Includes&#xa;api/index.php, includes/auth.php,&#xa;includes/db.php, includes/aktivitas.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="330" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-session" value="&amp;lt;&amp;lt;storage&amp;gt;&amp;gt; PHP Session Storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="400" y="425" width="320" height="45" as="geometry" />
+        </mxCell>
+        <!-- Database Server Node -->
+        <mxCell id="node-db" value="&amp;lt;&amp;lt;databaseServer&amp;gt;&amp;gt;&#xa;Database Server (MySQL / MariaDB :3306)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="850" y="140" width="290" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-mysql" value="&amp;lt;&amp;lt;database&amp;gt;&amp;gt;&#xa;Schema: d2ftrans&#xa;- users, user_sessions&#xa;- vehicles&#xa;- reservations, reservation_logs&#xa;- payments, notifications" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#d79b00;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="210" width="230" height="170" as="geometry" />
+        </mxCell>
+        <!-- External CDN Node -->
+        <mxCell id="node-cdn" value="&amp;lt;&amp;lt;external&amp;gt;&amp;gt;&#xa;External CDN Services" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+          <mxGeometry x="850" y="450" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-cdn" value="- Google Fonts (DM Sans, Manrope)&#xa;- Unsplash CDN (Vehicle Photos)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="875" y="510" width="240" height="60" as="geometry" />
+        </mxCell>
+        <!-- Connectors -->
+        <mxCell id="edge-http" value="HTTP / JSON (Port 8000)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="node-client" target="node-webserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-pdo" value="TCP / PDO (Port 3306)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="node-webserver" target="node-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cdn" value="HTTPS (Fonts &amp; Images)" style="endArrow=classic;html=1;dashed=1;strokeWidth=1.5;" edge="1" parent="1" source="node-client" target="node-cdn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
